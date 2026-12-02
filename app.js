@@ -76,16 +76,32 @@ function compensationFigure(value){
  return gbp(m[1])+(m[2]?' – '+gbp(m[2]):'');
 }
 function applicationOrder(a,b){return Number(a.status==='rejected')-Number(b.status==='rejected')||String(a.company||'').localeCompare(String(b.company||''),'en-GB',{sensitivity:'base'})||String(a.role_title||'').localeCompare(String(b.role_title||''),'en-GB',{sensitivity:'base'})||String(a.id||'').localeCompare(String(b.id||''))}
+function latestRecruitmentDate(application,history){
+ const toDay=value=>{
+  if(!value)return '';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(value))return value;
+  const date=new Date(value);if(!Number.isFinite(date.getTime()))return '';
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).map(p=>[p.type,p.value]));
+  return parts.year+'-'+parts.month+'-'+parts.day;
+ };
+ let latest=toDay(application.applied_on);
+ for(const h of history){
+  if(h.application_id!==application.id)continue;
+  const day=toDay(h.event_on||h.event_at);
+  if(day>latest)latest=day;
+ }
+ return latest||null;
+}
 function applicationTable(rows){
  if(!rows.length)return empty('No applications match your filters.');
  const a=[...rows].sort(applicationOrder);
  const row=x=>{
   const monogram=String(x.company||'?').trim().charAt(0).toUpperCase()||'?';
   const pay=compensationFigure(x.compensation_notes);
-  const date=x.applied_on?dateFmt(x.applied_on):'—';
-  return '<article class="register-row'+(x.status==='rejected'?' is-rejected':'')+'"><div class="register-company"><span class="register-monogram" aria-hidden="true">'+esc(monogram)+'</span><div class="register-identity"><h3>'+esc(x.company)+'</h3><p>'+esc(x.role_title)+(x.archived?' · Archived':'')+'</p></div></div><div class="register-stage"><span class="register-mobile-label">Status</span>'+pill(x.status)+'</div><div class="register-date"><span class="register-mobile-label">Applied</span><span class="'+(date==='—'?'register-missing':'')+'">'+esc(date)+'</span></div><div class="register-pay"><span class="register-mobile-label">Compensation</span><span class="'+(pay==='—'?'register-missing':'register-pay-value')+'">'+esc(pay)+'</span></div><button class="register-edit" data-edit="applications" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.company)+'" title="Edit application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg><span>Edit</span></button></article>';
+  const lastUpdate=latestRecruitmentDate(x,data.application_history);const date=lastUpdate?dateFmt(lastUpdate):'—';
+  return '<article class="register-row'+(x.status==='rejected'?' is-rejected':'')+'"><div class="register-company"><span class="register-monogram" aria-hidden="true">'+esc(monogram)+'</span><div class="register-identity"><h3>'+esc(x.company)+'</h3><p>'+esc(x.role_title)+(x.archived?' · Archived':'')+'</p></div></div><div class="register-stage"><span class="register-mobile-label">Status</span>'+pill(x.status)+'</div><div class="register-date"><span class="register-mobile-label">Last Update</span><span class="'+(date==='—'?'register-missing':'')+'">'+esc(date)+'</span></div><div class="register-pay"><span class="register-mobile-label">Compensation</span><span class="'+(pay==='—'?'register-missing':'register-pay-value')+'">'+esc(pay)+'</span></div><button class="register-edit" data-edit="applications" data-id="'+esc(x.id)+'" aria-label="Edit '+esc(x.company)+'" title="Edit application"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg><span>Edit</span></button></article>';
  };
- const section=(label,items,closed)=>items.length?'<section class="register-group'+(closed?' rejected-group':'')+'"><div class="register-group-heading"><h3>'+label+'</h3><span>'+items.length+' '+(items.length===1?'application':'applications')+'</span></div><div class="register-column-head" aria-hidden="true"><span>Company / Role</span><span>Status</span><span>Applied</span><span>Compensation</span><span></span></div><div class="register-rows">'+items.map(row).join('')+'</div></section>':'';
+ const section=(label,items,closed)=>items.length?'<section class="register-group'+(closed?' rejected-group':'')+'"><div class="register-group-heading"><h3>'+label+'</h3><span>'+items.length+' '+(items.length===1?'application':'applications')+'</span></div><div class="register-column-head" aria-hidden="true"><span>Company / Role</span><span>Status</span><span>Last Update</span><span>Compensation</span><span></span></div><div class="register-rows">'+items.map(row).join('')+'</div></section>':'';
  return '<div class="register-groups">'+section('Current Applications',a.filter(x=>x.status!=='rejected'),false)+section('Rejected Applications',a.filter(x=>x.status==='rejected'),true)+'</div>';
 }
 const options=(vals,selected)=>vals.map(v=>`<option value="${esc(v)}"${v===selected?' selected':''}>${esc(labels[v]||v)}</option>`).join('');
