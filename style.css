@@ -321,3 +321,15 @@ dialog::backdrop{background:#000b}
  .register-date{grid-column:2/3;grid-row:2}
  .register-pay{grid-column:1/-1;grid-row:3}
 }
+
+
+/* Opportunity column sorting — four data columns, no status column */
+.opportunity-table{min-width:620px}
+.opportunity-table th .opportunity-sort{font:inherit;letter-spacing:inherit;min-width:0;width:100%;padding:5px 0;justify-content:flex-start}
+.opportunity-table th:nth-child(4) .opportunity-sort{justify-content:flex-end;text-align:right}
+.opportunity-table th:first-child{width:90px}
+.opportunity-table th:nth-child(2){width:45%}
+.opportunity-table th:nth-child(4){text-align:right}
+.opportunity-table th:nth-child(5){width:55px}
+.opportunity-panel .toolbar input#search{max-width:520px}
+@media(max-width:900px){.opportunity-table th .opportunity-sort{font-size:10px;letter-spacing:.7px;gap:5px}}
