@@ -270,3 +270,27 @@ dialog::backdrop{background:#000b}
 .status-option:has(input:checked){background:#332a1e;color:#f4d8a8}
 .status-all{margin-bottom:5px;border-bottom:1px solid #39332d;border-radius:5px 5px 0 0}
 @container (max-width:630px){.status-dropdown{flex:1;min-width:0}.status-options{left:0;right:auto}#status-toggle{font-size:12px}}
+
+
+/* Opportunity register — priority, dates and full-internship GBP compensation */
+.opportunity-panel .panel-title{align-items:center}
+.opportunity-panel .panel-title small{white-space:nowrap}
+.opportunity-method{font-size:12px;color:var(--muted);line-height:1.6;margin:13px 25px 18px}
+.opportunity-wrap{margin-top:4px}
+.opportunity-table{min-width:700px}
+.opportunity-table th:first-child{width:82px}
+.opportunity-table th:nth-child(3),.opportunity-table th:nth-child(4),.opportunity-table th:nth-child(5){white-space:nowrap}
+.opportunity-table td{padding-top:17px;padding-bottom:17px}
+.opportunity-table .firm{font-size:18px}
+.opportunity-table .sub{font-size:13px;line-height:1.4}
+.opportunity-table td:nth-child(2) a{display:inline-block;margin-top:6px;font-size:11px;text-decoration:none}
+.opportunity-table td:nth-child(2) a:hover{text-decoration:underline}
+.opportunity-score{display:inline-flex;align-items:baseline;gap:2px;color:#d8d1c6;font:500 25px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.opportunity-score small{font:400 11px var(--sans);color:var(--muted)}
+.opportunity-score.high{color:var(--accent)}
+.opportunity-date{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}
+.opportunity-pay{text-align:right;white-space:nowrap}
+.opportunity-table th:nth-child(5){text-align:right}
+.opportunity-pay .sub{font-size:11px;white-space:normal;color:var(--muted)}
+.opportunity-inactive .firm,.opportunity-inactive .opportunity-score{color:var(--muted)}
+@media(max-width:900px){.opportunity-method{margin-left:17px;margin-right:17px}.opportunity-table .firm{font-size:16px}.opportunity-table .register-pay-value{font-size:15px}}
