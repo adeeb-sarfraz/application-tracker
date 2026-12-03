@@ -251,3 +251,22 @@ dialog::backdrop{background:#000b}
 }
 @media(max-width:900px){.application-register{padding:20px}}
 @media(max-width:700px){.application-register{padding:16px}.register-heading{gap:10px}.register-heading p{font-size:9px;letter-spacing:.7px}}
+
+
+/* Multiple-status dropdown, scoped to the application register */
+.status-dropdown{position:relative;flex:0 0 auto;min-width:180px}
+#status-toggle{width:100%;height:42px;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 12px;background:#111;color:#eeeae4;border:1px solid #48443f;font-size:13px;text-align:left}
+#status-toggle[aria-expanded="true"]{border-color:var(--accent);background:#1c1914}
+#status-toggle svg{width:16px;height:16px;flex:none;color:var(--accent)}
+#status-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.status-options{position:absolute;top:calc(100% + 7px);right:0;z-index:30;width:min(265px,calc(100vw - 48px));max-height:min(440px,65vh);overflow:auto;background:#191817;border:1px solid #51483a;border-radius:9px;padding:8px;box-shadow:0 16px 38px #000a}
+.status-menu-heading,.status-menu-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 7px 10px;color:var(--muted);font-size:11px}
+.status-menu-heading button{border:0;background:none;color:var(--accent);padding:4px 5px;font-size:12px}
+.status-menu-footer{position:sticky;bottom:-8px;background:#191817;padding:9px 4px 3px;border-top:1px solid #39332d;justify-content:flex-end}
+.status-menu-footer button{font-size:12px;padding:7px 13px;background:var(--accent);color:#18130b;border-color:var(--accent);font-weight:600}
+.status-option{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:5px;font-size:13px;font-weight:400;color:#e7e1d9;cursor:pointer}
+.status-option:hover{background:#2a2722}
+.status-option input[type="checkbox"]{width:15px;height:15px;min-width:15px;flex:none;margin:0;accent-color:var(--accent)}
+.status-option:has(input:checked){background:#332a1e;color:#f4d8a8}
+.status-all{margin-bottom:5px;border-bottom:1px solid #39332d;border-radius:5px 5px 0 0}
+@container (max-width:630px){.status-dropdown{flex:1;min-width:0}.status-options{left:0;right:auto}#status-toggle{font-size:12px}}
