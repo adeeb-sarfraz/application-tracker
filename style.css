@@ -404,3 +404,11 @@ dialog::backdrop{background:#000b}
 .deadline-table .deadline-due{font-variant-numeric:tabular-nums}
 .deadline-table .deadline-due.red{color:var(--red)}
 @media(max-width:550px){.deadline-register .deadline-toolbar{grid-template-columns:minmax(0,1fr) minmax(120px,145px);gap:8px}.deadline-register .deadline-filter select,.deadline-register .deadline-toolbar input#search{font-size:12px}.deadline-table{min-width:370px}.deadline-table th:first-child{width:53%}.deadline-table td{font-size:12px}}
+
+
+/* Analytics: latest recorded completions */
+.qa-recent{margin-top:17px;border-top:1px solid var(--line);padding-top:15px}
+.qa-recent .qa-eyebrow{margin-bottom:7px}
+.qa-recent-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #343230;font-size:12px}
+.qa-recent-row:last-child{border-bottom:0}
+.qa-recent-row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;font-size:11px}
