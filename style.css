@@ -414,23 +414,15 @@ dialog::backdrop{background:#000b}
 .qa-recent-row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;font-size:11px}
 
 
-/* Opportunity application requirements — compact, tri-state indicators */
-.opportunity-table{min-width:790px}
-.opportunity-table th:nth-child(2){width:34%}
-.opportunity-table th:nth-child(5){width:auto;text-align:left}
-.opportunity-table th:nth-child(6){width:55px}
-.opportunity-table .requirements-heading{white-space:nowrap}
-.opportunity-requirements{white-space:nowrap}
-.requirement-indicators{display:flex;gap:5px;align-items:center}
-.requirement-chip{display:inline-flex;gap:4px;align-items:center;justify-content:center;border:1px solid #403d38;border-radius:5px;padding:5px 6px;font-size:10px;font-weight:600;letter-spacing:.2px;line-height:1.15;white-space:nowrap}
-.requirement-chip.req-yes{background:#33281a;border-color:#8b6e43;color:#f0c579}
-.requirement-chip.req-no{background:#171716;border-color:#393735;color:#b4afa8}
-.requirement-chip.req-unknown{background:#161616;border-color:#333130;color:#8e8982}
-.requirements-key{display:flex;flex-wrap:wrap;gap:5px 15px;margin:0 25px 13px;font-size:11px;color:var(--muted)}
-.requirements-key-states{margin-left:auto;color:#c7b89e}
+/* Opportunity requirements — discreet description line, clickable rows */
+.opportunity-table{min-width:590px}
+.opportunity-table th:nth-child(2){width:48%}
+.opportunity-table tr[data-opportunity-edit]{cursor:pointer}
+.opportunity-table tr[data-opportunity-edit]:hover{background:#ffffff08}
+.opportunity-table tr[data-opportunity-edit]:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.opportunity-table .opportunity-requirements-text{color:var(--accent);font-size:11px;letter-spacing:.25px;margin-top:4px}
 .requirements-editor{grid-column:1/-1;min-width:0;margin:5px 0 0;border:1px solid var(--line);border-radius:8px;padding:12px}
 .requirements-editor legend{padding:0 6px;color:var(--ink);font-size:12px;font-weight:600}
 .requirements-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .requirements-fields select{width:100%;min-width:0}
-@media(max-width:900px){.requirements-key{margin-left:17px;margin-right:17px}.requirements-key-states{margin-left:0}}
 @media(max-width:420px){.requirements-fields{grid-template-columns:1fr}}
