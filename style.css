@@ -383,3 +383,24 @@ dialog::backdrop{background:#000b}
 .qa-category-table{min-width:390px}
 @media(max-width:1150px){.qa-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.qa-split{grid-template-columns:1fr}}
 @media(max-width:550px){.qa-page{gap:12px}.qa-kpis{gap:10px}.qa-page .qa-kpi{padding:14px}.qa-eyebrow{font-size:9px}.qa-kpi p{font-size:10px}.qa-panel{padding:15px}.qa-funnel-row{font-size:11px;grid-template-columns:minmax(110px,1.5fr) minmax(40px,1fr) 20px 29px;gap:6px}}
+
+
+/* Deadlines: compact aligned filter and directly editable rows */
+.deadline-register .deadline-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(155px,185px);gap:12px;align-items:center}
+.deadline-register .deadline-toolbar input#search{width:100%;height:42px;min-width:0;margin:0;font-size:13px;border-radius:7px}
+.deadline-filter{position:relative;min-width:0;width:100%}
+.deadline-register .deadline-filter select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;height:42px;margin:0;padding:0 35px 0 13px;border:1px solid #48443f;border-radius:7px;background:#191817;color:#e7e1d9;font-size:13px;cursor:pointer}
+.deadline-filter svg{position:absolute;width:17px;height:17px;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.deadline-register .deadline-filter select:focus{border-color:var(--accent);outline:1px solid var(--accent);outline-offset:1px}
+.deadline-register .panel-title small{white-space:nowrap;align-self:center}
+.deadline-table{min-width:430px}
+.deadline-table th:first-child{width:60%}
+.deadline-table th:nth-child(2),.deadline-table td:nth-child(2){white-space:nowrap}
+.deadline-table th:last-child,.deadline-table td:last-child{text-align:right;white-space:nowrap}
+.deadline-table td{padding-top:17px;padding-bottom:17px}
+.deadline-table tr[data-deadline-edit]{cursor:pointer}
+.deadline-table tr[data-deadline-edit]:hover{background:#ffffff08}
+.deadline-table tr[data-deadline-edit]:focus-visible{outline:1px solid var(--accent);outline-offset:-1px}
+.deadline-table .deadline-due{font-variant-numeric:tabular-nums}
+.deadline-table .deadline-due.red{color:var(--red)}
+@media(max-width:550px){.deadline-register .deadline-toolbar{grid-template-columns:minmax(0,1fr) minmax(120px,145px);gap:8px}.deadline-register .deadline-filter select,.deadline-register .deadline-toolbar input#search{font-size:12px}.deadline-table{min-width:370px}.deadline-table th:first-child{width:53%}.deadline-table td{font-size:12px}}
