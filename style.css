@@ -426,3 +426,25 @@ dialog::backdrop{background:#000b}
 .requirements-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .requirements-fields select{width:100%;min-width:0}
 @media(max-width:420px){.requirements-fields{grid-template-columns:1fr}}
+
+
+/* Recruitment timing charts */
+.qa-timing-summary{display:flex;align-items:center;gap:14px;margin:3px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.qa-timing-summary>strong{font:500 30px/1.15 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.5px}
+.qa-timing-summary>strong small{font:500 13px var(--sans);color:var(--muted);letter-spacing:0}
+.qa-timing-summary>span{font-size:11px;line-height:1.6;color:var(--muted)}
+.qa-histogram-bar{fill:#c8a368}
+.qa-histogram-count{fill:#e9d5b4;font:600 12px var(--sans)}
+.qa-split .qa-histogram{min-width:290px;max-height:300px}
+.qa-age-scroll{max-height:290px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#514637 #191817;padding-right:8px}
+.qa-age-scroll:focus-visible{outline:1px solid var(--accent);outline-offset:3px;border-radius:3px}
+.qa-age-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(48px,1fr) 35px;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #35312d}
+.qa-age-row:last-child{border-bottom:0}
+.qa-age-name{min-width:0;display:grid;gap:2px}
+.qa-age-name strong{font-size:12px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.qa-age-name span,.qa-age-name small{font-size:10px;line-height:1.35;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qa-age-name small{color:#c5b79e}
+.qa-age-row svg{width:100%;height:8px}
+.qa-age-bar{fill:var(--qa-colour)}
+.qa-age-value{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
+@media(max-width:550px){.qa-timing-summary>strong{font-size:26px}.qa-age-row{gap:7px}.qa-age-scroll{max-height:330px}}
