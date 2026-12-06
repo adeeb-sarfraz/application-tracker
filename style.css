@@ -448,3 +448,29 @@ dialog::backdrop{background:#000b}
 .qa-age-bar{fill:var(--qa-colour)}
 .qa-age-value{font-size:12px;font-variant-numeric:tabular-nums;text-align:right}
 @media(max-width:550px){.qa-timing-summary>strong{font-size:26px}.qa-age-row{gap:7px}.qa-age-scroll{max-height:330px}}
+
+
+/* Application activity: clean line chart with date tooltips */
+.qa-activity-submitted{--qa-activity-colour:#e6e1d8}
+.qa-activity-active{--qa-activity-colour:#d3b176}
+.qa-activity-rejected{--qa-activity-colour:#ad7973}
+.qa-activity-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:4px 0 20px}
+.qa-activity-summary>div{display:grid;gap:5px;min-width:0}
+.qa-activity-summary span{color:var(--muted);font-size:11px;line-height:1.3}
+.qa-activity-summary strong{color:var(--qa-activity-colour);font:500 30px/1.1 var(--serif);letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.qa-split .qa-activity-chart{min-width:300px;max-height:340px}
+.qa-activity-grid{stroke:#35312d;stroke-width:.65;vector-effect:non-scaling-stroke}
+.qa-activity-axis{fill:#a29b91;font:11px var(--sans)}
+.qa-activity-line{fill:none;stroke:var(--qa-activity-colour);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.qa-activity-point{fill:var(--qa-activity-colour);stroke:#171513;stroke-width:1}
+.qa-activity-hit{outline:none}
+.qa-activity-hitbox{pointer-events:all;cursor:crosshair}
+.qa-activity-hover{visibility:hidden;pointer-events:none}
+.qa-activity-hit:hover .qa-activity-hover,.qa-activity-hit:focus .qa-activity-hover{visibility:visible}
+.qa-activity-chart:has(.qa-activity-hit:hover) .qa-activity-hit:focus:not(:hover) .qa-activity-hover{visibility:hidden}
+.qa-activity-guide{stroke:#80766a;stroke-width:.8;stroke-dasharray:3 4}
+.qa-activity-tooltip{fill:#201e1b;stroke:#514940;stroke-width:.8}
+.qa-activity-tip-date{fill:#e9e2d7;font:600 11px var(--sans)}
+.qa-activity-tip-label{fill:#bfb7ab;font:11px var(--sans)}
+.qa-activity-tip-value{fill:var(--qa-activity-colour);font:600 12px var(--sans)}
+@media(max-width:550px){.qa-activity-summary{gap:9px;margin-bottom:15px}.qa-activity-summary strong{font-size:26px}}
